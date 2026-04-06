@@ -801,3 +801,461 @@ select option {
     gap: 10px;
     align-items: center;
 }
+
+.app-branding {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.app-author {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  opacity: 0.9;
+}
+
+.app-footer {
+  margin-top: 28px;
+  padding: 20px 16px 8px;
+  text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.app-footer p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+}
+
+.email-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border, rgba(255,255,255,0.08));
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+}
+
+.email-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.email-main-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.email-subject {
+  margin: 0 0 8px 0;
+  font-size: 1.08rem;
+}
+
+.email-sender,
+.email-date {
+  margin: 4px 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.email-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.05);
+}
+
+.category-badge {
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.priority-badge {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.action-badge {
+  background: rgba(168, 85, 247, 0.18);
+  text-transform: capitalize;
+}
+
+.clutter-low {
+  background: rgba(34, 197, 94, 0.18);
+}
+
+.clutter-medium {
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.clutter-high {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.email-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.email-section strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.email-section p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text, #fff);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-chip,
+.deadline-chip,
+.empty-chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.task-chip {
+  background: rgba(14, 165, 233, 0.18);
+  border: 1px solid rgba(14, 165, 233, 0.28);
+}
+
+.deadline-chip {
+  background: rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+}
+
+.empty-chip {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-muted);
+}
+
+.reminder-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reminder-yes {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.reminder-no {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.email-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gmail-link-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: inherit;
+  font-weight: 600;
+}
+
+.gmail-link-btn:hover {
+  background: rgba(59, 130, 246, 0.28);
+}
+
+.dashboard-section {
+  margin-bottom: 24px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border, rgba(255,255,255,0.08));
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.dashboard-label {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+
+.dashboard-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.dashboard-insights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.insight-chip {
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.notification-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.notification-card {
+  border-radius: 14px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: all 0.2s ease;
+}
+
+.notification-card:hover {
+  transform: translateY(-2px);
+}
+
+.notification-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.notification-message {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Colored alert bars */
+.notification-urgent {
+  border-left: 4px solid #ef4444;
+}
+
+.notification-deadline {
+  border-left: 4px solid #f97316;
+}
+
+.notification-reminder {
+  border-left: 4px solid #eab308;
+}
+
+.notification-clutter {
+  border-left: 4px solid #8b5cf6;
+}
+
+.notification-declutter {
+  border-left: 4px solid #06b6d4;
+}
+
+.notification-good {
+  border-left: 4px solid #22c55e;
+}
+
+/* Fix modal overflow */
+#settingsModal,
+#accountModal,
+#setupModal {
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.modal-content {
+  max-height: 90vh;
+  overflow-y: auto;
+  width: min(92vw, 600px);
+  box-sizing: border-box;
+}
+
+/* Better scrolling inside modal */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Fix modal overflow */
+#settingsModal,
+#accountModal,
+#setupModal {
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.modal-content {
+  max-height: 90vh;
+  overflow-y: auto;
+  width: min(92vw, 600px);
+  box-sizing: border-box;
+}
+
+/* Better scrolling inside modal */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Lock page scroll when modal is open */
+body.modal-open {
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.modal-open .container {
+  pointer-events: none;
+}
+
+body.modal-open #settingsModal,
+body.modal-open #accountModal,
+body.modal-open #setupModal {
+  pointer-events: auto;
+}
+
+.profile-banner {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.profile-banner-title {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.profile-banner-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.profile-banner-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: inherit;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: 0.2s ease;
+}
+
+.action-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.active-action {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.delete-action.active-action {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.selected-action-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.18);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.analytics-section {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.analytics-item {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}

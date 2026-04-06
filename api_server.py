@@ -1,6 +1,5 @@
 """
 Gmail Classifier API Server
-Go uygulaması için HTTP API sağlar.
 """
 
 import os
@@ -12,12 +11,24 @@ from gmail_classifier import GmailClassifier, AIProvider
 DATA_DIR = os.path.dirname(__file__)
 EMAILS_FILE = os.path.join(DATA_DIR, "emails_cache.json")
 SETTINGS_FILE = os.path.join(DATA_DIR, "settings.json")
+ACTIONS_FILE = os.path.join(DATA_DIR, "email_actions.json")
+ANALYTICS_FILE = os.path.join(DATA_DIR, "analytics_history.json")
 
 def load_settings():
     if os.path.exists(SETTINGS_FILE):
         with open(SETTINGS_FILE, 'r', encoding='utf-8') as f:
-            return json.load(f)
-    return {"fetch_hour": 10, "fetch_minute": 0, "last_fetch": None}
+            settings = json.load(f)
+            settings.setdefault("fetch_hour", 10)
+            settings.setdefault("fetch_minute", 0)
+            settings.setdefault("last_fetch", None)
+            settings.setdefault("user_profile", "student")
+            return settings
+    return {
+        "fetch_hour": 10,
+        "fetch_minute": 0,
+        "last_fetch": None,
+        "user_profile": "student"
+    }
 
 def save_settings(settings):
     with open(SETTINGS_FILE, 'w', encoding='utf-8') as f:
@@ -32,6 +43,41 @@ def load_cached_emails():
 def save_emails(emails):
     with open(EMAILS_FILE, 'w', encoding='utf-8') as f:
         json.dump(emails, f, ensure_ascii=False, indent=2)
+
+def load_email_actions():
+    if os.path.exists(ACTIONS_FILE):
+        with open(ACTIONS_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    return {}
+
+def save_email_actions(actions):
+    with open(ACTIONS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(actions, f, ensure_ascii=False, indent=2)
+
+def load_analytics():
+    if os.path.exists(ANALYTICS_FILE):
+        with open(ANALYTICS_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    return []
+
+def save_analytics(data):
+    with open(ANALYTICS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+def generate_analytics_snapshot(emails):
+    if not emails:
+        return None
+
+    total = len(emails)
+    urgent = len([e for e in emails if int(e.get("priority", 5)) <= 2])
+    avg_clutter = int(sum(int(e.get("clutter_score", 0)) for e in emails) / total)
+
+    return {
+        "timestamp": datetime.now().isoformat(),
+        "total_emails": total,
+        "urgent_emails": urgent,
+        "avg_clutter": avg_clutter
+    }
 
 def should_fetch_now():
     settings = load_settings()
@@ -68,6 +114,10 @@ class APIHandler(BaseHTTPRequestHandler):
             self.send_json(AIProvider.PROVIDERS)
         elif self.path == "/account":
             self.handle_get_account()
+        elif self.path in ("/email-actions", "/api/email-actions"):
+            self.handle_get_email_actions()
+        elif self.path in ("/analytics", "/api/analytics"):
+            self.handle_get_analytics()
         elif self.path == "/health":
             self.send_json({"status": "ok"})
         else:
@@ -82,9 +132,78 @@ class APIHandler(BaseHTTPRequestHandler):
             self.handle_clear_data()
         elif self.path == "/account/setup-oauth":
             self.handle_setup_oauth()
+        elif self.path in ("/email-action", "/api/email-action"):
+            self.handle_email_action()
         else:
             self.send_error(404)
-    
+
+    def handle_get_email_actions(self):
+        actions = load_email_actions()
+        self.send_json(actions)
+
+    def handle_get_analytics(self):
+        data = load_analytics()
+        self.send_json(data)
+
+    def handle_email_action(self):
+        content_length = int(self.headers['Content-Length'])
+        post_data = self.rfile.read(content_length)
+        data = json.loads(post_data.decode('utf-8'))
+
+        email_id = data.get("email_id")
+        action = data.get("action")
+
+        if not email_id or not action:
+            self.send_json({"success": False, "error": "email_id and action are required"}, 400)
+            return
+
+        allowed_actions = ["keep", "archive", "delete", "follow_up"]
+        if action not in allowed_actions:
+            self.send_json({"success": False, "error": "Invalid action"}, 400)
+            return
+
+        try:
+            # Ensure classifier + Gmail service are ready
+            if not APIHandler.classifier:
+                APIHandler.classifier = GmailClassifier()
+
+            if not APIHandler.classifier.gmail_service:
+                APIHandler.classifier.authenticate_gmail()
+
+            service = APIHandler.classifier.gmail_service
+
+            # Real Gmail actions
+            if action == "archive":
+                service.users().messages().modify(
+                    userId='me',
+                    id=email_id,
+                    body={"removeLabelIds": ["INBOX"]}
+                ).execute()
+
+            elif action == "delete":
+                service.users().messages().trash(
+                    userId='me',
+                    id=email_id
+                ).execute()
+
+            # keep / follow_up stay local only
+            actions = load_email_actions()
+            actions[email_id] = {
+                "action": action,
+                "updated_at": datetime.now().isoformat()
+            }
+            save_email_actions(actions)
+
+            self.send_json({
+                "success": True,
+                "email_id": email_id,
+                "action": action,
+                "gmail_applied": action in ["archive", "delete"]
+            })
+
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, 500)
+            
     def handle_get_account(self):
         """Hesap bilgilerini döner."""
         token_path = os.path.join(DATA_DIR, 'token.json')
@@ -124,7 +243,7 @@ class APIHandler(BaseHTTPRequestHandler):
     def handle_clear_data(self):
         """Tüm verileri siler."""
         try:
-            files_to_delete = ['token.json', 'emails_cache.json', 'settings.json']
+            files_to_delete = ['token.json', 'emails_cache.json', 'settings.json', 'email_actions.json']
             for f in files_to_delete:
                 path = os.path.join(DATA_DIR, f)
                 if os.path.exists(path):
@@ -174,6 +293,15 @@ class APIHandler(BaseHTTPRequestHandler):
         """Cache'deki mailleri döner."""
         emails = load_cached_emails()
         settings = load_settings()
+
+        # Analytics snapshot
+        analytics = load_analytics()
+        snapshot = generate_analytics_snapshot(emails)
+        if snapshot:
+            analytics.append(snapshot)
+            analytics = analytics[-50:]
+            save_analytics(analytics)
+
         self.send_json({
             "emails": emails, 
             "count": len(emails),
@@ -224,6 +352,13 @@ class APIHandler(BaseHTTPRequestHandler):
                 "category": e.category,
                 "priority": e.priority,
                 "summary": e.summary,
+                "tasks": e.tasks,
+                "deadlines": e.deadlines,
+                "clutter_score": e.clutter_score,
+                "recommendation": e.recommendation,
+                "action_type": e.action_type,
+                "urgency_reason": e.urgency_reason,
+                "needs_reminder": e.needs_reminder,
                 "gmail_url": f"https://mail.google.com/mail/u/0/#inbox/{e.id}"
             } for e in classified]
             
@@ -237,13 +372,22 @@ class APIHandler(BaseHTTPRequestHandler):
             save_emails(all_emails)
             settings["last_fetch"] = datetime.now().isoformat()
             save_settings(settings)
-            
+
+            # Analytics snapshot
+            analytics = load_analytics()
+            snapshot = generate_analytics_snapshot(all_emails)
+            if snapshot:
+                analytics.append(snapshot)
+                analytics = analytics[-50:]
+                save_analytics(analytics)
+
             self.send_json({
                 "emails": all_emails, 
                 "count": len(all_emails), 
                 "new_count": len(new_emails),
                 "from_cache": False
             })
+
         except FileNotFoundError as e:
             if "OAuth not configured" in str(e):
                 self.send_json({"error": "setup_required", "message": "Please complete setup wizard first"}, 400)
@@ -339,6 +483,13 @@ class APIHandler(BaseHTTPRequestHandler):
                 "category": e.category,
                 "priority": e.priority,
                 "summary": e.summary,
+                "tasks": e.tasks,
+                "deadlines": e.deadlines,
+                "clutter_score": e.clutter_score,
+                "recommendation": e.recommendation,
+                "action_type": e.action_type,
+                "urgency_reason": e.urgency_reason,
+                "needs_reminder": e.needs_reminder,
                 "gmail_url": f"https://mail.google.com/mail/u/0/#inbox/{e.id}"
             } for e in classified]
             
@@ -352,7 +503,15 @@ class APIHandler(BaseHTTPRequestHandler):
             save_emails(all_emails)
             settings["last_fetch"] = datetime.now().isoformat()
             save_settings(settings)
-            
+
+            # Analytics snapshot
+            analytics = load_analytics()
+            snapshot = generate_analytics_snapshot(all_emails)
+            if snapshot:
+                analytics.append(snapshot)
+                analytics = analytics[-50:]
+                save_analytics(analytics)
+
             send_event("complete", {
                 "emails": all_emails,
                 "count": len(all_emails),

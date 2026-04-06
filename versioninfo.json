@@ -20,13 +20,13 @@
   },
   "StringFileInfo": {
     "Comments": "Gmail AI Classifier",
-    "CompanyName": "luva",
-    "FileDescription": "luva - Gmail AI Classifier",
+    "CompanyName": "AIDCMS",
+    "FileDescription": "AIDCMS - Gmail AI Classifier",
     "FileVersion": "v1.0.0",
-    "InternalName": "luva",
+    "InternalName": "AIDCMS",
     "LegalCopyright": "MIT License",
-    "OriginalFilename": "luva.exe",
-    "ProductName": "luva",
+    "OriginalFilename": "AIDCMS.exe",
+    "ProductName": "AIDCMS",
     "ProductVersion": "v1.0.0"
   },
   "VarFileInfo": {

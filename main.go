@@ -65,7 +65,10 @@ func main() {
 	http.HandleFunc("/api/account/clear-data", proxyAccountAction)
 	http.HandleFunc("/api/account/setup-oauth", proxyAccountAction)
 	http.Handle("/static/", http.FileServer(http.FS(staticFiles)))
-
+	http.HandleFunc("/api/email-action", proxyToPython)
+	http.HandleFunc("/api/email-actions", proxyToPython)
+	http.HandleFunc("/api/analytics", proxyToPython)
+	
 	port := "8080"
 	url := fmt.Sprintf("http://localhost:%s", port)
 	
@@ -260,6 +263,31 @@ func proxyAccountAction(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer resp.Body.Close()
+	w.Header().Set("Content-Type", "application/json")
+	io.Copy(w, resp.Body)
+}
+
+func proxyToPython(w http.ResponseWriter, r *http.Request) {
+	// Convert /api/... → /...
+	path := strings.TrimPrefix(r.URL.Path, "/api")
+	url := "http://localhost:8765" + path
+
+	var resp *http.Response
+	var err error
+
+	if r.Method == "POST" {
+		body, _ := io.ReadAll(r.Body)
+		resp, err = http.Post(url, "application/json", strings.NewReader(string(body)))
+	} else {
+		resp, err = http.Get(url)
+	}
+
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadGateway)
+		return
+	}
+	defer resp.Body.Close()
+
 	w.Header().Set("Content-Type", "application/json")
 	io.Copy(w, resp.Body)
 }

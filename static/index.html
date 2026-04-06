@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="AIDCMS — Akıllı AI e-posta asistanı. Gmail maillerinizi otomatik olarak sınıflandırır, önceliklendirir ve özetler. / Smart AI email assistant that automatically categorizes, prioritizes, and summarizes your Gmail messages.">
-    <meta name="keywords"
-        content="AI, Gmail, Assistant, Email Organizer, Productivity, Smart Inbox, AIDCMS, Yapay Zeka, E-posta Düzenleyici">
-    <title>AIDCMS — AI Email Assistant</title>
+    content="AIDCMS — AI Digital Clutter Management System. A Gmail-first productivity assistant that prioritizes emails, extracts tasks and deadlines, and supports smart decluttering decisions.">
+<meta name="keywords"
+    content="AIDCMS, AI Digital Clutter Management System, Gmail, Email Prioritization, Task Extraction, Deadline Detection, Productivity, Smart Inbox, Digital Clutter">
+<title>AIDCMS - AI Digital Clutter Management System</title>
     <link rel="icon" href="/static/favicon.ico">
     <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -21,8 +21,9 @@
     </div>
     <div class="container">
         <header>
-            <div>
+            <div class="app-branding">
                 <h1>AIDCMS</h1>
+                <p class="app-subtitle">AI Digital Clutter Management System</p>
                 <div id="status" class="status-badge" data-i18n="loading"></div>
             </div>
             <div class="header-meta">
@@ -71,10 +72,61 @@
             </div>
         </div>
 
+        <!-- Dashboard -->
+        <div id="dashboardSection" class="dashboard-section">
+            <div class="profile-banner" id="profileBanner">
+                <div class="profile-banner-title">Active Profile</div>
+                <div class="profile-banner-value" id="activeProfileLabel">Student</div>
+                <div class="profile-banner-note" id="activeProfileNote">
+                    Student mode prioritizes academic deadlines, assignments, internship emails, and exam-related communication.
+                </div>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Total Emails</div>
+                    <div class="dashboard-value" id="dashTotalEmails">0</div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Urgent Emails</div>
+                    <div class="dashboard-value" id="dashUrgentEmails">0</div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Deadlines</div>
+                    <div class="dashboard-value" id="dashDeadlines">0</div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Avg Clutter</div>
+                    <div class="dashboard-value" id="dashAvgClutter">0</div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Delete / Archive</div>
+                    <div class="dashboard-value" id="dashSuggestions">0</div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Needs Reminder</div>
+                    <div class="dashboard-value" id="dashReminderCount">0</div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="analytics-section">
+                <h3>📊 Analytics & Trends</h3>
+                <div id="analyticsContent"></div>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div id="notificationPanel" class="notification-panel"></div>
+
         <div id="emails">
             <div style="text-align:center; padding:100px; color:var(--text-muted);" data-i18n="loading"></div>
         </div>
-    </div>
+        </div>
 
     <!-- Settings Modal -->
     <div id="settingsModal">
@@ -109,6 +161,20 @@
 
             <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;">
 
+            <div class="form-group">
+                <label>User Profile</label>
+                <select id="userProfile">
+                    <option value="student">Student</option>
+                    <option value="professional">Professional</option>
+                    <option value="remote_worker">Remote Worker</option>
+                </select>
+                <small style="color:var(--text-muted); display:block; margin-top:8px; font-size:0.75rem;">
+                    Personalizes how emails are prioritized and recommended.
+                </small>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;">
+            
             <div class="form-group">
                 <label data-i18n="syncTime"></label>
                 <div class="time-inputs">
