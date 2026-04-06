@@ -25,6 +25,7 @@ AIDCMS is an AI-based Digital Clutter Management System designed to reduce infor
 
 ## Tech Stack
 - Go
+<<<<<<< HEAD
 - Python
 - Gmail API
 - Google OAuth
@@ -40,3 +41,7 @@ This version is a Gmail-first MVP of AIDCMS. Future scope includes broader digit
 3. Run:
    ```powershell
    go run main.go
+=======
+- NLP (Gemini API)
+- Gmail API
+>>>>>>> 1fe3c445005f2fe0543dc03d4d978d61a8623fdf
